@@ -3,7 +3,7 @@ name: grug-explore
 description: Build a working understanding of how part of a codebase works before designing, changing, or reviewing it. Use for "explore X", "get context on X", or when grug must learn unfamiliar code first.
 argument-hint: '[topic ...]'
 model: opus
-allowed-tools: Read Grep Glob LSP Bash(rg *) Bash(fzf *) Bash(git log *) Bash(git show *) Bash(git blame *)
+allowed-tools: Read Grep Glob LSP mcp__fff Bash(rg *) Bash(fzf *) Bash(git log *) Bash(git show *) Bash(git blame *)
 ---
 
 # Grug explore
@@ -17,6 +17,9 @@ Do not edit files.
 Start wide. Code the topic depends on often sits where its name never appears:
 config, constants, tests, build scripts, migrations, generated types. Look
 there too.
+
+Search with the fff MCP tools. When fff is not connected, fall back to the
+commands below.
 
 - List source files with `rg --files --hidden -g '!.git'`. It respects
   `.gitignore`, so build output and dependencies stay out, and it keeps

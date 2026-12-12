@@ -11,16 +11,19 @@ feature or changes what the code does.
 
 ## Find the work chunk
 
-The chunk is everything the branch changes: commits since it left the default
-branch, uncommitted edits, and untracked files.
+The chunk is everything the branch changes: commits since it left its base,
+uncommitted edits, and untracked files.
 
 ```bash
-git diff --no-ext-diff "$(git merge-base HEAD main)"
+base=$(gh pr view --json baseRefName -q .baseRefName 2>/dev/null || git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's#^origin/##')
+base=${base:-main}
+git diff --no-ext-diff "$(git merge-base HEAD "origin/$base")"
 git status --short
 ```
 
-Use the branch's real default if it is not `main`. When the user names files or
-a pull request, clean those instead.
+The base is the PR's base branch, which in a stack is another PR's branch.
+Without a PR, use the branch's real default. When the user names files or a
+pull request, clean those instead.
 
 Read the request, plan, or review behind the change when available, and state
 its intent in one sentence. If you cannot, ask.
@@ -40,7 +43,8 @@ Inline indirection that hides no work:
 - a context or config value read above the code that needs it, then passed
   down
 - a file with one caller
-- a test that duplicates existing coverage
+- a test that duplicates existing coverage (a caller that pre-filters the input
+  is not coverage; list deleting such a test as a user decision)
 
 Remove a compatibility path or option only when no current caller or supported
 external contract uses it. Do not cut when the result creates dual authority,
