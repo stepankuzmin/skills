@@ -1,0 +1,41 @@
+#!/bin/sh
+#   review-brief --new <repo> <diff-command> <intent>   start a review loop
+#   review-brief <repo>                                 every later round
+set -eu
+
+new=
+if [ "${1:-}" = --new ]; then
+  new=1
+  shift
+fi
+case "$new:$#" in
+  1:3 | :1) ;;
+  *)
+    sed -n 's/^#   //p' "$0" >&2
+    exit 2
+    ;;
+esac
+
+repo=$1
+git_dir=$(git -C "$repo" rev-parse --absolute-git-dir)
+branch=$(git -C "$repo" rev-parse --abbrev-ref HEAD)
+file="$git_dir/grug-review-brief/$branch"
+
+if [ -n "$new" ]; then
+  if [ -e "$file" ]; then
+    echo "A brief already exists for branch $branch. To start a new review loop: rm $file" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$file")"
+  cat >"$file" <<EOF
+Run the grug-review skill at $(cd "$(dirname "$0")/../../grug-review" && pwd)/SKILL.md on \`$2\` in $(cd "$repo" && pwd). Read it and every file it says to read. Do not edit files.
+
+Intent: $3
+
+Report findings per the skill's format, or say plainly that nothing is worth fixing.
+EOF
+elif [ ! -f "$file" ]; then
+  echo "No brief for branch $branch. Start the loop with: review-brief --new $repo <diff-command> <intent>" >&2
+  exit 1
+fi
+cat "$file"
