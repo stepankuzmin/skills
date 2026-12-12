@@ -65,7 +65,7 @@ on every machine.
    speed out of proportion to altitude, buildings within 150 m, terrain the
    camera passes within 100 m of, a `lookAt` that sits below a nearby summit,
    and waypoints that render where Standard has flattened the terrain. You
-   cannot watch the result, so read the report instead. Fix every warning
+   cannot watch the motion, so read the report for it. Fix every warning
    unless the brief asked for that exact thing, then rebuild. The last line
    is the link, token included.
 5. Open the link: `open "<link>"`. If the page stays black, the browser is

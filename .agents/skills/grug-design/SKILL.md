@@ -12,7 +12,9 @@ Grug designs for today's requirement. Simple means untangled, not short.
 Read the implementation, callers, and relevant tests. For a subsystem grug does
 not know, run the grug-explore skill. If the change moves ownership or layering, run the
 why skill so the old reason becomes a constraint. Ask why odd code exists
-before removing it. If no code exists, ask only questions that change required
+before removing it. Before removing a convention, search the same file and
+workflow for siblings that use it, and tell the user when the removal splits
+one convention in two. If no code exists, ask only questions that change required
 behavior, constraints, ownership, failure behavior, or non-goals.
 
 Wait until grug can name what must work, what must stay unchanged, and what

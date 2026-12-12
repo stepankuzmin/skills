@@ -63,5 +63,5 @@ When the checks pass, run the grug-cleanup skill on the change.
 
 Open with one sentence, alone in its paragraph: the change and the check
 result. Then give cleanup's report without its opening sentence, and any
-blockers. When the user wants an independent second opinion, suggest
-grug-review.
+blockers. Then run the grug-review loop in `references/review-loop.md` before calling
+the work done.
