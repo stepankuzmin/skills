@@ -2,6 +2,7 @@
 
 | Skill | Description |
 | --- | --- |
+| [`grug-mode`](.agents/skills/grug-mode/SKILL.md) | Route a coding task through the grug skills and the principle skills, when you ask for grug mode by name. |
 | [`grug-explore`](.agents/skills/grug-explore/SKILL.md) | Learn how part of the codebase works before changing it, using ripgrep, fzf, git history, and LSP. |
 | [`grug-design`](.agents/skills/grug-design/SKILL.md) | Design the smallest clear change from the existing code, or from your answers when there is no code yet. |
 | [`grug-implement`](.agents/skills/grug-implement/SKILL.md) | Implement a plan or a clear request with the smallest diff. |
